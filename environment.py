@@ -41,6 +41,9 @@ class TrafficIntersectionEnvironment:
         self.time = self.green_elapsed = self.clearance_left = 0
         self.arrived = self.passed = self.switches = 0
         self.total_wait = self.max_wait = 0
+        self.peak_queue = 0
+        self.wait_by_lane = [0] * 4
+        self.arrivals_by_lane = [0] * 4
         return self.state
 
     @property
@@ -82,7 +85,9 @@ class TrafficIntersectionEnvironment:
         if self.green_elapsed == self.MAX_GREEN:
             self._start_switch()
 
-        for queue, count, light in zip(self.queues, arrivals, self.lights):
+        self.last_lights = self.lights
+        for i, (queue, count, light) in enumerate(zip(self.queues, arrivals, self.last_lights)):
+            self.arrivals_by_lane[i] += count
             queue.extend([self.time] * count)
             self.arrived += count
             # At most one car per green approach leaves immediately.
@@ -91,9 +96,11 @@ class TrafficIntersectionEnvironment:
                 self.passed += 1
             # Every remaining car waits one second, including unfinished trips.
             self.total_wait += len(queue)
+            self.wait_by_lane[i] += len(queue)
             if queue:
                 self.max_wait = max(self.max_wait, self.time + 1 - queue[0])
 
+        self.peak_queue = max(self.peak_queue, sum(map(len, self.queues)))
         self.time += 1
         if self.clearance_left:
             self.clearance_left -= 1
@@ -102,7 +109,7 @@ class TrafficIntersectionEnvironment:
         else:
             self.green_elapsed += 1
 
-    def step(self, action, arrivals=None):
+    def step(self, action, arrivals=None, *, watch=None):
         """Return (state, negative vehicle-seconds waited, done).
 
         KEEP lets the signal clock run, including compulsory clearance.
@@ -126,6 +133,8 @@ class TrafficIntersectionEnvironment:
             self._start_switch()
         for row in arrivals:
             self._tick(row)
+            if watch is not None:
+                watch(self, row)
         return self.state, before - self.total_wait, self.done
 
     def render(self):
