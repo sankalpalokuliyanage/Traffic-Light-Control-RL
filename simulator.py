@@ -6,6 +6,7 @@ from agent import QAgent, encode
 from arrivals import generate, SCENARIOS
 from main import controller, NAMES
 from training import run
+from environment import TrafficIntersectionEnvironment as Traffic
 
 BG, ROAD, WHITE = "#0b1828", "#24354b", "#eef6ff"
 MINT, GOLD = "#55e9bb", "#ffc072"
@@ -21,7 +22,8 @@ def replay(name, scenario, seed):
     def capture(e, row, state, action):
         q = policy.q.get(encode(state), (0, 0)) if isinstance(policy, QAgent) else None
         frames.append((e.state[:4], e.last_lights, row, e.passed, e.total_wait,
-                       e.arrived, e.switches, action, q))
+                       e.arrived, e.switches, action, q,
+                       Traffic.allowed(state.green_elapsed, state.clearance_left)))
 
     run(controller("Fixed", seed), trace,
         watch=lambda e, *_: baseline.append(sum(e.state[:4])))
@@ -114,7 +116,7 @@ class Dashboard:
         i = self.index
         f = self.part / 40
         prev = self.frames[i-1] if i else ((0,)*4, None, None, 0, 0, 0, 0)
-        after, lights, arrivals, _, _, _, _, action, values = self.frames[min(i, len(self.frames)-1)]
+        after, lights, arrivals, _, _, _, _, action, values, legal = self.frames[min(i, len(self.frames)-1)]
         c.create_rectangle(0, 0, 540, 550, fill="#123239", outline="")
         for x, y in [(18,18), (338,18), (18,343), (338,343)]:
             c.create_rectangle(x,y,x+184,y+189, fill="#193f46", outline="")
@@ -135,11 +137,13 @@ class Dashboard:
                     self.car(dx,dy,82-330*f,GOLD)
                 else:
                     self.car(dx,dy,82+24*(k-f*moving),MINT)
-            if f and arrivals[j] and count < 8:
-                target = 82+24*max(0,count-moving)
-                if not count and moving:
-                    target = -248
-                self.car(dx,dy,260+(target-260)*f,WHITE)
+            if f:
+                for k in range(count, min(8, count+arrivals[j])):
+                    target = -248 if not k and moving else 82+24*(k-moving)
+                    origin = 260+24*(k-count)
+                    distance = origin+(target-origin)*f
+                    if distance <= 258:
+                        self.car(dx,dy,distance,WHITE)
         self.label(568,34,self.scenario.get().upper(),12,MINT)
         self.label(568,73,self.name.get(),22)
         self.label(891,74,f"{i} / 300 s",13,GOLD,"e")
@@ -152,7 +156,11 @@ class Dashboard:
             self.label(x,y+30,value,18)
         label = ("KEEP", "SWITCH")[action] if i < len(self.frames) else "COMPLETE"
         self.label(568,277,"Decision   /   "+label,14,GOLD)
-        if values is not None:
+        if i == len(self.frames):
+            self.label(568,307,"Start to replay the same traffic",10)
+        elif len(legal) == 1:
+            self.label(568,307,"Signal timing limits this decision",10)
+        elif values is not None:
             self.label(568,307,f"Q    Keep {values[0]:.1f}    Switch {values[1]:.1f}",10)
         self.label(568,355,"Queue total",12,MINT)
         self.label(888,355,"Fixed reference",11,GOLD,"e")

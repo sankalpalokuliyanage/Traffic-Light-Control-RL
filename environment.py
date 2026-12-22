@@ -69,11 +69,15 @@ class TrafficIntersectionEnvironment:
     def available_actions(self):
         if self.done:
             return []
-        if self.clearance_left or self.green_elapsed < self.MIN_GREEN:
-            return [self.KEEP]
-        if self.green_elapsed == self.MAX_GREEN:
-            return [self.SWITCH]
-        return [self.KEEP, self.SWITCH]
+        return self.allowed(self.green_elapsed, self.clearance_left)
+
+    @classmethod
+    def allowed(cls, elapsed, clearance):
+        if clearance or elapsed < cls.MIN_GREEN:
+            return [cls.KEEP]
+        if elapsed == cls.MAX_GREEN:
+            return [cls.SWITCH]
+        return [cls.KEEP, cls.SWITCH]
 
     def _start_switch(self):
         self.switches += 1
