@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600">
+<rect width="940" height="600" rx="22" fill="#101e30"/>
+<text x="36" y="46" fill="#edf5ff" font-size="29" font-family="Arial,sans-serif">Traffic control  /  100 test episodes per policy</text>
+<text x="36" y="80" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">Seconds waited    •    Shorter bars are better</text>
+<text x="205" y="126" fill="#6ae6c0" font-size="21" font-family="Arial,sans-serif">Per arrival</text>
+<text x="36" y="165" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">Random</text>
+<rect x="205" y="150" width="246.0" height="16" rx="5" fill="#6ae6c0"/>
+<text x="461.0" y="165" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">23.96</text>
+<text x="36" y="204" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">Fixed</text>
+<rect x="205" y="189" width="222.1143874180686" height="16" rx="5" fill="#6ae6c0"/>
+<text x="437.1143874180686" y="204" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">21.63</text>
+<text x="36" y="243" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">Queue</text>
+<rect x="205" y="228" width="148.77295363921073" height="16" rx="5" fill="#6ae6c0"/>
+<text x="363.77295363921075" y="243" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">14.49</text>
+<text x="36" y="282" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">Q-wait</text>
+<rect x="205" y="267" width="128.0200571594818" height="16" rx="5" fill="#6ae6c0"/>
+<text x="343.0200571594818" y="282" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">12.47</text>
+<text x="36" y="321" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">Q-queue</text>
+<rect x="205" y="306" width="130.2454777266271" height="16" rx="5" fill="#6ae6c0"/>
+<text x="345.2454777266271" y="321" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">12.68</text>
+<text x="36" y="360" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">Q-combined</text>
+<rect x="205" y="345" width="131.05419882600586" height="16" rx="5" fill="#6ae6c0"/>
+<text x="346.05419882600586" y="360" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">12.76</text>
+<text x="560" y="126" fill="#ffbb68" font-size="21" font-family="Arial,sans-serif">Longest wait per episode</text>
+<rect x="560" y="150" width="246.0" height="16" rx="5" fill="#ffbb68"/>
+<text x="816.0" y="165" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">80.08</text>
+<rect x="560" y="189" width="199.06093906093906" height="16" rx="5" fill="#ffbb68"/>
+<text x="769.0609390609391" y="204" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">64.80</text>
+<rect x="560" y="228" width="137.1615884115884" height="16" rx="5" fill="#ffbb68"/>
+<text x="707.1615884115884" y="243" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">44.65</text>
+<rect x="560" y="267" width="155.25524475524477" height="16" rx="5" fill="#ffbb68"/>
+<text x="725.2552447552448" y="282" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">50.54</text>
+<rect x="560" y="306" width="157.77422577422578" height="16" rx="5" fill="#ffbb68"/>
+<text x="727.7742257742258" y="321" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">51.36</text>
+<rect x="560" y="345" width="164.01023976023978" height="16" rx="5" fill="#ffbb68"/>
+<text x="734.0102397602398" y="360" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">53.39</text>
+<text x="36" y="425" fill="#edf5ff" font-size="19" font-family="Arial,sans-serif">Q-wait training    /    seconds per arrival, blocks of 50 episodes</text>
+<polyline points="50.0,450.0 78.62068965517241,453.40397592129835 107.24137931034483,457.9417927768363 135.86206896551724,455.66827746300334 164.48275862068965,459.23908269429063 193.10344827586206,465.1195577888708 221.72413793103448,469.08740605221067 250.3448275862069,463.8967738542335 278.9655172413793,473.4581513245822 307.58620689655174,472.4280033102893 336.2068965517241,473.82875865728295 364.82758620689657,477.4116750836475 393.44827586206895,479.9590444995546 422.0689655172414,478.9145637683371 450.6896551724138,479.51795538257744 479.3103448275862,479.1674058051741 507.9310344827586,486.38454801056105 536.551724137931,490.41180083574557 565.1724137931035,482.240630384624 593.7931034482758,485.6075352247132 622.4137931034483,488.0645925914538 651.0344827586207,488.9165104949127 679.6551724137931,491.3702934780652 708.2758620689655,492.70560960793335 736.8965517241379,490.3745301871394 765.5172413793103,491.90384389473564 794.1379310344828,495.62316176253194 822.7586206896551,494.0808425022644 851.3793103448276,497.1931839340591 880.0,495.76437910197234" stroke="#6ae6c0" stroke-width="3" fill="none"/>
+<text x="36" y="578" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">First 50   24.35s</text>
+<text x="720" y="578" fill="#edf5ff" font-size="18" font-family="Arial,sans-serif">Last 50   13.21s</text>
+</svg>
